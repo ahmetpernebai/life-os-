@@ -1511,8 +1511,9 @@ button {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Mobile nav ────────────────────────────────────────────── */
-.mobile-nav {
+/* ── Mobile nav & topbar ───────────────────────────────────── */
+.mobile-nav,
+.mobile-topbar {
   display: none;
 }
 
@@ -1542,8 +1543,38 @@ button {
     display: none;
   }
 
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    padding: 10px 14px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .brand-mark.sm {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .mobile-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
   .main-area {
-    padding: 22px 16px 40px;
+    padding: 18px 16px 40px;
   }
 
   .page-title {

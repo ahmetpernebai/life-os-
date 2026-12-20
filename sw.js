@@ -1,6 +1,6 @@
 // Lightweight network-first service worker for offline PWA support (relative paths for GitHub Pages)
 
-const CACHE_NAME = 'yasno-life-os-v1';
+const CACHE_NAME = 'yasno-life-os-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
