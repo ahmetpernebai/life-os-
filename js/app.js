@@ -56,6 +56,8 @@ const mobileNavEl = document.getElementById('mobile-nav');
 const sidebarStreakEl = document.getElementById('sidebar-streak');
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const settingsOpenBtn = document.getElementById('settings-open-btn');
+const mobileThemeBtn = document.getElementById('mobile-theme-btn');
+const mobileSettingsBtn = document.getElementById('mobile-settings-btn');
 const settingsModal = document.getElementById('settings-modal');
 const settingsCloseBtn = document.getElementById('settings-close-btn');
 const settingsBodyEl = document.getElementById('settings-body');
@@ -72,8 +74,14 @@ function applyTheme() {
   const pref = getState().settings?.theme || 'system';
   const resolved = resolveTheme(pref);
   document.documentElement.setAttribute('data-theme', resolved);
-  themeToggleBtn.innerHTML = resolved === 'dark' ? icons.sun(18) : icons.moon(18);
-  themeToggleBtn.title = resolved === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+  const iconHtml = resolved === 'dark' ? icons.sun(18) : icons.moon(18);
+  const titleText = resolved === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+  themeToggleBtn.innerHTML = iconHtml;
+  themeToggleBtn.title = titleText;
+  if (mobileThemeBtn) {
+    mobileThemeBtn.innerHTML = iconHtml;
+    mobileThemeBtn.title = titleText;
+  }
 }
 
 function toast(message) {
@@ -389,15 +397,20 @@ function closeSettings() {
 
 // Shell event bindings
 settingsOpenBtn.innerHTML = icons.settings(18);
+if (mobileSettingsBtn) mobileSettingsBtn.innerHTML = icons.settings(18);
 settingsCloseBtn.innerHTML = icons.x(17);
 
-themeToggleBtn.addEventListener('click', () => {
+const toggleThemeHandler = () => {
   const currentResolved = resolveTheme(getState().settings?.theme || 'system');
   getState().settings.theme = currentResolved === 'dark' ? 'light' : 'dark';
   commit(true);
-});
+};
+
+themeToggleBtn.addEventListener('click', toggleThemeHandler);
+mobileThemeBtn?.addEventListener('click', toggleThemeHandler);
 
 settingsOpenBtn.addEventListener('click', openSettings);
+mobileSettingsBtn?.addEventListener('click', openSettings);
 settingsCloseBtn.addEventListener('click', closeSettings);
 settingsModal.addEventListener('click', (e) => {
   if (e.target === settingsModal) closeSettings();
